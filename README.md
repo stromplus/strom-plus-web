@@ -18,12 +18,19 @@
 </p>
 
 <p align="center">
+  <a href="https://d1sbjnlykaqs2l.cloudfront.net"><b>Open the live app</b></a> ·
+  <a href="#getting-started">Run it locally</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#contributing">Contribute</a>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/prices.jpg" alt="Prices page with the price clock and daily chart" width="860">
 </p>
 
 ## Features
 
-| | |
+| Feature | What you get |
 |---|---|
 | **Price clock** | Today's and tomorrow's spot price as a 24-hour clock. Each ray is one quarter-hour; longer and redder rays cost more. Shows the best time in the next 12 hours and the hours to avoid. |
 | **Daily chart** | Hour or 15-minute bars with a per-slot breakdown of spot price and VAT. |
@@ -75,16 +82,9 @@ Before opening a pull request, run `npm test && npm run build`. CI runs the same
 
 ## How it works
 
-```
-                 ┌──────────────────────────────────┐
- Energinet  ───► │ price job (server/)              │ ──► /api/*.json  (static files)
- public data     │ every 10 min / 6 h / daily       │            │
-                 └──────────────────────────────────┘            ▼
-                                                       ┌──────────────────┐
-                                                       │  Browser (React) │
- Eloverblik API ◄──── token + meter data, direct ───── │  all calculation │
- (your MitID)                                          └──────────────────┘
-```
+<p align="center">
+  <img src="docs/how-it-works.svg" alt="Energinet data is fetched by a timed AWS Lambda job and published as static JSON on S3 and CloudFront. The React app in your browser loads it, and talks to Eloverblik directly with your token." width="860">
+</p>
 
 - **Public prices** are fetched by a small scheduled job and published as static JSON files, so the site needs no running server and loads fast. Locally, `vite.config.ts` serves the same endpoints from `server/feeds.ts`.
 - **Your data** goes straight from your browser to Eloverblik. It never passes through our server.
@@ -105,6 +105,10 @@ Prices are estimates for spot-based contracts, not invoices. Monthly subscriptio
 ### Why a token instead of a MitID login?
 
 Only companies registered with Energinet can offer a direct MitID login. The official personal route is used instead: you log in to [eloverblik.dk](https://eloverblik.dk) with MitID, create a token under *Datadeling*, and paste it into the app. The token is kept in memory only, or in `sessionStorage` until the tab closes if you tick *Stay connected*. You can delete it in Eloverblik at any time.
+
+### Tech stack
+
+[React 19](https://react.dev/) and [TypeScript](https://www.typescriptlang.org/), built with [Vite](https://vite.dev/). Icons from [Lucide](https://lucide.dev/). No UI framework, state library or charting library: the clock and charts are plain SVG. Tests use Node's built-in test runner. The price job runs on Node 22 in AWS Lambda.
 
 ## Project structure
 
@@ -135,6 +139,15 @@ No cookies, analytics or trackers. The Eloverblik token is sent only to `api.elo
 ## Deployment
 
 The site is static (`dist/`) plus the scheduled price job. The live site runs on AWS: S3 and CloudFront for the site, and a Lambda that writes the `/api` files. It costs a few kroner a month. The infrastructure code is kept privately by the maintainers. Any static host works if something publishes the same `/api/*.json` files.
+
+## Roadmap
+
+- [ ] Serve the app on a Danish domain next to [stromplus.dk](https://stromplus.dk)
+- [ ] Public EV charging: nearby stations on a map with prices in kr/kWh
+- [ ] Install as an app on the phone (PWA, offline prices)
+- [ ] Shared price test cases with the iOS and Android apps
+
+Ideas are welcome. Open an issue.
 
 ## Contributing
 
