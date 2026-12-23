@@ -10,7 +10,7 @@ import {
   ShieldCheck,
   Trash2,
 } from 'lucide-react'
-import { tx } from './i18n.ts'
+import { tx } from '../lib/i18n.ts'
 
 // Plain-language privacy notice. Facts must match the code: token in memory/sessionStorage only,
 // settings in localStorage, Eloverblik called directly from the browser, no cookies or analytics.
