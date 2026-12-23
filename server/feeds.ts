@@ -1,6 +1,6 @@
-import { day, quarter, tomorrow } from '../src/model.ts'
-import type { Market } from '../src/model.ts'
-import type { Grid } from '../src/pricing.ts'
+import { day, quarter, tomorrow } from '../src/lib/model.ts'
+import type { Market } from '../src/lib/model.ts'
+import type { Grid } from '../src/lib/pricing.ts'
 
 export function cached<T>(load: () => Promise<T>, ttl: number) {
   let pending: Promise<T> | undefined,

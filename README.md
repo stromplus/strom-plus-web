@@ -114,17 +114,25 @@ Only companies registered with Energinet can offer a direct MitID login. The off
 
 ```
 src/
-  App.tsx          layout, navigation, settings
-  Prices.tsx       price clock, daily chart and breakdown
-  Connect.tsx      Eloverblik connection and sync
-  Usage.tsx        usage dashboard
-  Explainer.tsx    "How it works" guide
-  Bill.tsx         how to read your bill
-  Privacy.tsx      privacy and GDPR page
-  pricing.ts       price model: tariffs, taxes, VAT
-  usage.ts         usage and cost calculations
-  eloverblik.ts    Eloverblik API client
-  i18n.ts          English and Danish text
+  app/
+    App.tsx        layout, navigation and settings
+  components/      feature and shared React components
+    Bill.tsx
+    Connect.tsx
+    Explainer.tsx
+    Planner.tsx
+    Prices.tsx
+    Privacy.tsx
+    Usage.tsx
+  lib/             domain models, calculations and API clients
+    eloverblik.ts
+    i18n.ts
+    model.ts
+    pricing.ts
+    usage.ts
+  styles/
+    style.css      global styles
+  main.tsx         React entry point
 server/
   feeds.ts         fetches public Energinet data
   lambda.ts        scheduled job that publishes /api/*.json

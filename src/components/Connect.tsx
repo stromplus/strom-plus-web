@@ -16,12 +16,12 @@ import {
   ChartPie,
   Zap,
 } from 'lucide-react'
-import { connectCustomer } from './eloverblik.ts'
-import type { Meter, Reading } from './eloverblik.ts'
-import { clock, day, tomorrow } from './model.ts'
-import { num, t, tx } from './i18n.ts'
+import { connectCustomer } from '../lib/eloverblik.ts'
+import type { Meter, Reading } from '../lib/eloverblik.ts'
+import { clock, day, tomorrow } from '../lib/model.ts'
+import { num, t, tx } from '../lib/i18n.ts'
 import { TokenNote } from './Privacy.tsx'
-import type { Tariff } from './pricing.ts'
+import type { Tariff } from '../lib/pricing.ts'
 
 type Client = Awaited<ReturnType<typeof connectCustomer>>
 export type Link = {

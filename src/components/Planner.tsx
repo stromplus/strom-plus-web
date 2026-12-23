@@ -34,8 +34,8 @@ import {
   quarter,
   runAt,
   tomorrow,
-} from './model.ts'
-import type { EV, Slot } from './model.ts'
+} from '../lib/model.ts'
+import type { EV, Slot } from '../lib/model.ts'
 import { kr, relativeDate } from './Prices.tsx'
 
 const icons = {

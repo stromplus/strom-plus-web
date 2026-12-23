@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import type { CSSProperties } from 'react'
 import { Receipt } from 'lucide-react'
-import { partColors } from './pricing.ts'
-import type { Part } from './pricing.ts'
+import { partColors } from '../lib/pricing.ts'
+import type { Part } from '../lib/pricing.ts'
 import { kr } from './Prices.tsx'
-import { tx } from './i18n.ts'
+import { tx } from '../lib/i18n.ts'
 
 export type Block = Part['key'] | 'subs'
 type Rates = { power: number; grid: number; system: number; tax: number }

@@ -14,10 +14,10 @@ import {
   planRun,
   quarter,
   tomorrow,
-} from '../src/model.ts'
-import { areaForPostcode, averageSlot, parts, priceSlot } from '../src/pricing.ts'
-import { readCharges, readFixed, readSeries } from '../src/eloverblik.ts'
-import { costHours, historyPricing, months, years } from '../src/usage.ts'
+} from '../src/lib/model.ts'
+import { areaForPostcode, averageSlot, parts, priceSlot } from '../src/lib/pricing.ts'
+import { readCharges, readFixed, readSeries } from '../src/lib/eloverblik.ts'
+import { costHours, historyPricing, months, years } from '../src/lib/usage.ts'
 
 test('clock rolls through midnight without reusing yesterday’s or unpublished quarters', () => {
   const time = Date.parse('2026-12-19T22:45Z')

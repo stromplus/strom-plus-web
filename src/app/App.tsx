@@ -1,27 +1,27 @@
 import { useEffect, useMemo, useState } from 'react'
 import { BookOpen, Database, Gauge, Moon, RefreshCw, Sun, Zap } from 'lucide-react'
-import { Electricity, PriceTabs, SpotOptions } from './Prices.tsx'
-import type { PriceMode } from './Prices.tsx'
-import { Explainer } from './Explainer.tsx'
+import { Electricity, PriceTabs, SpotOptions } from '../components/Prices.tsx'
+import type { PriceMode } from '../components/Prices.tsx'
+import { Explainer } from '../components/Explainer.tsx'
 import {
   ConnectionCard,
   ConnectionStrip,
   ConnectPanel,
   SupplierCard,
   useEloverblik,
-} from './Connect.tsx'
-import { UsageDashboard } from './Usage.tsx'
-import { Privacy } from './Privacy.tsx'
-import { tx } from './i18n.ts'
-import { clock, defaults, day } from './model.ts'
-import type { Market, Settings, Slot } from './model.ts'
-import { priceSlot } from './pricing.ts'
-import type { Grid, Pricing } from './pricing.ts'
-import { dateText, setLang, t } from './i18n.ts'
-import type { Lang } from './i18n.ts'
+} from '../components/Connect.tsx'
+import { UsageDashboard } from '../components/Usage.tsx'
+import { Privacy } from '../components/Privacy.tsx'
+import { tx } from '../lib/i18n.ts'
+import { clock, defaults, day } from '../lib/model.ts'
+import type { Market, Settings, Slot } from '../lib/model.ts'
+import { priceSlot } from '../lib/pricing.ts'
+import type { Grid, Pricing } from '../lib/pricing.ts'
+import { dateText, setLang, t } from '../lib/i18n.ts'
+import type { Lang } from '../lib/i18n.ts'
 import '@fontsource-variable/dm-sans'
 import '@fontsource-variable/plus-jakarta-sans'
-import './style.css'
+import '../styles/style.css'
 
 const key = 'prisur:settings'
 type Preferences = Settings & {

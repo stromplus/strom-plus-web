@@ -9,12 +9,12 @@ import {
   PieChart,
   Receipt,
 } from 'lucide-react'
-import { day } from './model.ts'
-import type { Area, Slot } from './model.ts'
-import { costHours, historyPricing, months, profile, total, years } from './usage.ts'
-import type { Bucket, Supplier } from './usage.ts'
+import { day } from '../lib/model.ts'
+import type { Area, Slot } from '../lib/model.ts'
+import { costHours, historyPricing, months, profile, total, years } from '../lib/usage.ts'
+import type { Bucket, Supplier } from '../lib/usage.ts'
 import type { Link } from './Connect.tsx'
-import { dateText, locale, num, t, tx } from './i18n.ts'
+import { dateText, locale, num, t, tx } from '../lib/i18n.ts'
 
 const nf = (n: number, digits = 0) =>
   n.toLocaleString(locale(), {
