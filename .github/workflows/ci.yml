@@ -25,6 +25,8 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci
+      - run: npm run format:check
       - run: npm test
       - run: npm run build
       - run: npm run build:lambda
+      - run: npm audit --omit=dev --audit-level=high
