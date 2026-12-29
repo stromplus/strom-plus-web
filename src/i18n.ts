@@ -69,6 +69,7 @@ const da: Record<string, string> = {
   Today: 'I dag',
   Tomorrow: 'I morgen',
   Now: 'Nu',
+  'Back to now': 'Tilbage til nu',
   Earlier: 'Tidligere',
   Later: 'Senere',
   'No price': 'Ingen pris',

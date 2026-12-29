@@ -1,19 +1,107 @@
 <!doctype html>
-<html lang="en">
+<html lang="da">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#3844b7" />
+    <meta name="robots" content="index, follow" />
     <meta
       name="description"
-      content="StrømPlus: today's Danish electricity prices on a live price clock, your real price and consumption via MitID, and how the price is built. No cookies."
+      content="StrømPlus: live danske elpriser time for time på et 24-timers prisur (DK1 & DK2), din rigtige pris og dit elforbrug via MitID/Eloverblik. Ingen cookies eller sporing."
     />
-    <link rel="icon" href="/stromplus.svg" />
+    <link rel="canonical" href="https://stromplus.dk/" />
+    <link rel="icon" href="/stromplus.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/stromplus.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="StrømPlus" />
+    <meta property="og:url" content="https://stromplus.dk/" />
+    <meta property="og:locale" content="da_DK" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta
+      property="og:title"
+      content="StrømPlus — Live danske elpriser, prisur og dit forbrug (DK1 & DK2)"
+    />
+    <meta
+      property="og:description"
+      content="Se dagens og morgendagens elpriser kvarter for kvarter på et interaktivt 24-timers prisur, beregn din rigtige kWh-pris med nettarif, moms og elafgift, og følg dit forbrug via Eloverblik — uden cookies."
+    />
+    <meta property="og:image" content="https://stromplus.dk/og.jpg" />
+    <meta property="og:image:alt" content="StrømPlus 24-timers elpris-ur og døgnoversigt for Danmark" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="StrømPlus — Live danske elpriser & prisur" />
+    <meta
+      name="twitter:description"
+      content="Live danske elpriser (DK1 & DK2) fra Energinet, 24-timers prisur, nettariffer og dit eget forbrug via Eloverblik. Ingen cookies."
+    />
+    <meta name="twitter:image" content="https://stromplus.dk/og.jpg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "StrømPlus",
+            "url": "https://stromplus.dk/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Web",
+            "inLanguage": ["da", "en"],
+            "isAccessibleForFree": true,
+            "description": "Live Danish electricity prices (DK1 & DK2) on a 24-hour price clock, full kWh price breakdown with grid tariffs, taxes and VAT, plus personal meter usage via Eloverblik. No cookies or tracking."
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Hvornår kommer morgendagens elpriser i Danmark?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Morgendagens day-ahead spotpriser fra Energinet og Nord Pool offentliggøres normalt dagligt omkring kl. 13:00 dansk tid for både DK1 (Vestdanmark) og DK2 (Østdanmark)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Hvad er forskellen på DK1 og DK2 elpriser?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Danmark er opdelt i to elprisområder ved Storebælt: DK1 dækker Jylland og Fyn (postnumre 5000-9999) og DK2 dækker Sjælland, Lolland-Falster og Bornholm (postnumre 1000-4999)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Hvad består en kWh elpris i Danmark af?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Den samlede elpris pr. kWh består af spotprisen, dit lokale netselskabs timeopdelte nettarif (Tarifmodel 3.0), Energinets system- og transmissionstariffer, elafgift, 25% moms samt dit elselskabs tillæg."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <title>StrømPlus — live elpriser, prisur og dit forbrug | Danish electricity prices</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main
+        style="max-width: 720px; margin: 48px auto; padding: 0 20px; font-family: system-ui, sans-serif"
+      >
+        <h1>StrømPlus — Live danske elpriser &amp; 24-timers prisur</h1>
+        <p>
+          Se dagens og morgendagens elpriser i Danmark (DK1 Vest og DK2 Øst) fra Energinet, fordelt på
+          kvarterer og timer. Forbind din måler direkte via Eloverblik (MitID) i browseren for at se din
+          rigtige pris inkl. nettarif, elafgift og moms samt dit forbrug — helt uden cookies eller
+          sporing.
+        </p>
+        <p>
+          Live Danish electricity prices (DK1 &amp; DK2) on a 24-hour price clock, full price breakdown,
+          and personal consumption via Eloverblik. Privacy-first, no cookies.
+        </p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

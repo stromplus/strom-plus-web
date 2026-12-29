@@ -191,6 +191,7 @@ function Dial({
   today,
   shown,
   aim,
+  reset,
   pick,
   highlight,
   center,
@@ -202,6 +203,7 @@ function Dial({
   today: boolean
   shown: PricedSlot | undefined
   aim: (time: number | undefined, pin: boolean) => void
+  reset: () => void
   highlight: Slot | undefined
   center: Position & { name: string }
   date: string
@@ -254,6 +256,11 @@ function Dial({
       )}
       aria-valuetext={`${readout}, ${kr(shown?.price)} kr/kWh`}
       onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault()
+          reset()
+          return
+        }
         const delta = ['ArrowRight', 'ArrowUp'].includes(e.key)
           ? 1
           : ['ArrowLeft', 'ArrowDown'].includes(e.key)
@@ -266,6 +273,13 @@ function Dial({
         if (slot) aim(slot.time, true)
       }}
       onPointerDown={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect()
+        const dx = e.clientX - rect.left - rect.width / 2,
+          dy = e.clientY - rect.top - rect.height / 2
+        if (Math.hypot(dx, dy) < rect.width * 0.2) {
+          if (focus) reset()
+          return
+        }
         e.currentTarget.setPointerCapture(e.pointerId)
         const t = at(e.currentTarget, e.clientX, e.clientY)
         if (t !== undefined) aim(t, true)
@@ -426,6 +440,12 @@ export function Electricity({
     setHover(pin ? undefined : time)
     if (pin) setPinned(time)
   }
+  const backToNow = () => {
+    setNext(false)
+    setPinned(undefined)
+    setHover(undefined)
+  }
+  const awayFromNow = next || (pinned !== undefined && pinned !== slotAt(now))
   const label = (s: PricedSlot, length: number) =>
     `${clock(s.time)} – ${clock(s.time + length)}${!next && s.time + length <= now ? ' · ' + t('earlier') : ''}`
   return (
@@ -436,20 +456,27 @@ export function Electricity({
             <Clock3 />
             {next ? t('Tomorrow') : t('Today')}
           </h2>
-          <div className="segment">
-            {['Today', 'Tomorrow'].map((name, i) => (
-              <button
-                key={name}
-                aria-pressed={next === !!i}
-                onClick={() => {
-                  setPinned(undefined)
-                  setHover(undefined)
-                  setNext(!!i)
-                }}
-              >
-                {t(name)}
+          <div className="clock-actions">
+            {awayFromNow && (
+              <button className="now-btn" onClick={backToNow}>
+                {t('Back to now')}
               </button>
-            ))}
+            )}
+            <div className="segment">
+              {['Today', 'Tomorrow'].map((name, i) => (
+                <button
+                  key={name}
+                  aria-pressed={next === !!i}
+                  onClick={() => {
+                    setPinned(undefined)
+                    setHover(undefined)
+                    setNext(!!i)
+                  }}
+                >
+                  {t(name)}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
         {useDial ? (
@@ -462,6 +489,7 @@ export function Electricity({
             shown={picked}
             pick={pinned}
             aim={aim}
+            reset={backToNow}
             center={locations[area]}
             date={date}
             highlight={upcoming}

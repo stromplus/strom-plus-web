@@ -336,3 +336,18 @@ test('production CSP restricts browser connections to self and Eloverblik only',
   assert.match(config, /"form-action 'self'"/)
   assert.doesNotMatch(config, /unsafe-eval/)
 })
+
+test('SEO metadata, robots.txt, sitemap.xml and JSON-LD point to canonical stromplus.dk', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
+  const robots = readFileSync(new URL('../public/robots.txt', import.meta.url), 'utf8')
+  const sitemap = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8')
+  assert.match(html, /<link rel="canonical" href="https:\/\/stromplus\.dk\/" \/>/)
+  assert.match(html, /property="og:url" content="https:\/\/stromplus\.dk\/"/)
+  assert.match(robots, /Sitemap:\s*https:\/\/stromplus\.dk\/sitemap\.xml/)
+  assert.match(sitemap, /<loc>https:\/\/stromplus\.dk\/<\/loc>/)
+  const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)
+  assert.ok(ld?.[1], 'JSON-LD script missing')
+  const parsed = JSON.parse(ld[1]) as { '@graph': { '@type': string }[] }
+  assert.ok(parsed['@graph'].some((item) => item['@type'] === 'WebApplication'))
+  assert.ok(parsed['@graph'].some((item) => item['@type'] === 'FAQPage'))
+})

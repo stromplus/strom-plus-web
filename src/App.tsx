@@ -23,7 +23,8 @@ import '@fontsource-variable/dm-sans'
 import '@fontsource-variable/plus-jakarta-sans'
 import './style.css'
 
-const key = 'prisur:settings'
+const key = 'stromplus:settings'
+const legacyKey = 'prisur:settings'
 type Preferences = Settings & {
   vat?: boolean
   markup?: number
@@ -33,7 +34,7 @@ type Preferences = Settings & {
 }
 function loadSettings(): Preferences {
   try {
-    const stored = localStorage.getItem(key)
+    const stored = localStorage.getItem(key) ?? localStorage.getItem(legacyKey)
     if (!stored) return defaults
     const { area, dark, vat, markup, monthly, gridId, lang } = JSON.parse(stored)
     if (!['DK1', 'DK2'].includes(area) || typeof dark !== 'boolean')

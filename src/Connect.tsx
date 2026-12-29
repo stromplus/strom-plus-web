@@ -39,7 +39,8 @@ type Step = {
   state: 'wait' | 'run' | 'done' | 'fail'
   note?: string
 }
-const store = 'prisur:eloverblik'
+const store = 'stromplus:eloverblik'
+const legacyStore = 'prisur:eloverblik'
 const labels = [
   'Token accepted by Eloverblik',
   'Electricity meter found',
@@ -178,6 +179,7 @@ export function useEloverblik() {
     setError('')
     try {
       sessionStorage.removeItem(store)
+      sessionStorage.removeItem(legacyStore)
     } catch {
       /* ignore */
     }
@@ -185,7 +187,9 @@ export function useEloverblik() {
 
   useEffect(() => {
     try {
-      const saved = JSON.parse(sessionStorage.getItem(store) ?? 'null')
+      const saved = JSON.parse(
+        sessionStorage.getItem(store) ?? sessionStorage.getItem(legacyStore) ?? 'null',
+      )
       if (saved && typeof saved.token === 'string') void connect(saved.token, true, saved.meter)
     } catch {
       /* ignore */

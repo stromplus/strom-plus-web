@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="https://d1sbjnlykaqs2l.cloudfront.net"><b>Open the live app</b></a> ·
+  <a href="https://stromplus.dk"><b>Open the live app</b></a> ·
   <a href="#getting-started">Run it locally</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#contributing">Contribute</a>
