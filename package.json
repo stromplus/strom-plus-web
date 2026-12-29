@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "format": "prettier --write src server tests vite.config.ts index.html --single-quote --no-semi --print-width 105",
+    "format:check": "prettier --check src server tests vite.config.ts index.html --single-quote --no-semi --print-width 105",
     "build:lambda": "esbuild server/lambda.ts --bundle --platform=node --format=esm --target=node22 --external:@aws-sdk/* --outfile=build/lambda/handler.mjs"
   },
   "keywords": [],

@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import {
   alternatives,
   cheapest,
@@ -323,4 +324,15 @@ test('usage costs each hour with its own quarters, ranks it within its day and p
   assert.equal(dec!.kwh, 6)
   assert.ok(Math.abs(dec!.fixed - (32 * 1.25 + 31) / 31) < 1e-9)
   assert.equal(years([dec!])[0]!.key, '2026')
+})
+
+test('production CSP restricts browser connections to self and Eloverblik only', () => {
+  const config = readFileSync(new URL('../vite.config.ts', import.meta.url), 'utf8')
+  assert.match(config, /"default-src 'self'"/)
+  assert.match(config, /"script-src 'self'"/)
+  assert.match(config, /"connect-src 'self' https:\/\/api\.eloverblik\.dk"/)
+  assert.match(config, /"object-src 'none'"/)
+  assert.match(config, /"base-uri 'self'"/)
+  assert.match(config, /"form-action 'self'"/)
+  assert.doesNotMatch(config, /unsafe-eval/)
 })
