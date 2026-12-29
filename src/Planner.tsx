@@ -105,14 +105,17 @@ const builtIn: Device[] = [
     ev: { battery: 60, from: 20, to: 80, charger: 11 },
   },
 ]
-const key = 'prisur:devices'
+const key = 'stromplus:devices'
+const legacyKey = 'prisur:devices'
 function withEv(d: Device): Device {
   const need = d.ev && evNeed(d.ev)
   return need ? { ...d, kwh: Math.round(need.kwh * 10) / 10, quarters: need.quarters } : d
 }
 function load(): Device[] {
   try {
-    const stored: unknown = JSON.parse(localStorage.getItem(key) ?? 'null')
+    const stored: unknown = JSON.parse(
+      localStorage.getItem(key) ?? localStorage.getItem(legacyKey) ?? 'null',
+    )
     if (
       Array.isArray(stored) &&
       stored.length &&

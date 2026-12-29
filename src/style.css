@@ -2433,6 +2433,26 @@ nav button {
 .clock-panel {
   gap: 4px;
 }
+.clock-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.now-btn {
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--tint);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.now-btn:hover {
+  background: var(--accent);
+  color: var(--panel);
+}
 .dial {
   --hand: #151a33;
   --hand-outline: #ffffff;
