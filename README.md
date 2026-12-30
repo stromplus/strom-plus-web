@@ -88,7 +88,7 @@ Before opening a pull request, run `npm test && npm run build`. CI runs the same
 
 - **Public prices** are fetched by a small scheduled job and published as static JSON files, so the site needs no running server and loads fast. Locally, `vite.config.ts` serves the same endpoints from `server/feeds.ts`.
 - **Your data** goes straight from your browser to Eloverblik. It never passes through our server.
-- **All calculations** (tariff per hour, taxes, VAT, usage costs) happen in the browser in `src/pricing.ts` and `src/usage.ts`.
+- **All calculations** (tariff per hour, taxes, VAT, usage costs) happen in the browser in `src/lib/pricing.ts` and `src/lib/usage.ts`.
 
 ### Data sources
 
