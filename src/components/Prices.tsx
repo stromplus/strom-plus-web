@@ -12,11 +12,11 @@ import {
   Sunset,
   TrendingUp,
 } from 'lucide-react'
-import { cheapest, clock, day, daylight, localHour, quarter, slotAt, tomorrow } from './model.ts'
-import type { Area, Position, Slot } from './model.ts'
-import { averageSlot, partColors, parts } from './pricing.ts'
-import type { PricedSlot } from './pricing.ts'
-import { dateText, num, t } from './i18n.ts'
+import { cheapest, clock, day, daylight, localHour, quarter, slotAt, tomorrow } from '../lib/model.ts'
+import type { Area, Position, Slot } from '../lib/model.ts'
+import { averageSlot, partColors, parts } from '../lib/pricing.ts'
+import type { PricedSlot } from '../lib/pricing.ts'
+import { dateText, num, t } from '../lib/i18n.ts'
 
 export const kr = (n?: number) => (n === undefined ? '—' : num(n))
 export const ore = (n: number) => `${(n * 100).toFixed(Math.abs(n) < 0.1 ? 1 : 0)} øre`

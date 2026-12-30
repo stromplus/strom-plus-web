@@ -16,12 +16,12 @@ import {
   Sparkles,
   Car,
 } from 'lucide-react'
-import { clock, day, localHour, slotAt } from './model.ts'
-import type { Area, Market } from './model.ts'
-import { partColors, parts, priceSlot } from './pricing.ts'
-import type { Grid, PricedSlot, Pricing } from './pricing.ts'
+import { clock, day, localHour, slotAt } from '../lib/model.ts'
+import type { Area, Market } from '../lib/model.ts'
+import { partColors, parts, priceSlot } from '../lib/pricing.ts'
+import type { Grid, PricedSlot, Pricing } from '../lib/pricing.ts'
 import { kr } from './Prices.tsx'
-import { num, t, tx } from './i18n.ts'
+import { num, t, tx } from '../lib/i18n.ts'
 import { BillGuide, BlockChips, KwhTable } from './Bill.tsx'
 import type { Block } from './Bill.tsx'
 

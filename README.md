@@ -88,7 +88,7 @@ Before opening a pull request, run `npm test && npm run build`. CI runs the same
 
 - **Public prices** are fetched by a small scheduled job and published as static JSON files, so the site needs no running server and loads fast. Locally, `vite.config.ts` serves the same endpoints from `server/feeds.ts`.
 - **Your data** goes straight from your browser to Eloverblik. It never passes through our server.
-- **All calculations** (tariff per hour, taxes, VAT, usage costs) happen in the browser in `src/pricing.ts` and `src/usage.ts`.
+- **All calculations** (tariff per hour, taxes, VAT, usage costs) happen in the browser in `src/lib/pricing.ts` and `src/lib/usage.ts`.
 
 ### Data sources
 
@@ -114,17 +114,23 @@ Only companies registered with Energinet can offer a direct MitID login. The off
 
 ```
 src/
-  App.tsx          layout, navigation, settings
-  Prices.tsx       price clock, daily chart and breakdown
-  Connect.tsx      Eloverblik connection and sync
-  Usage.tsx        usage dashboard
-  Explainer.tsx    "How it works" guide
-  Bill.tsx         how to read your bill
-  Privacy.tsx      privacy and GDPR page
-  pricing.ts       price model: tariffs, taxes, VAT
-  usage.ts         usage and cost calculations
-  eloverblik.ts    Eloverblik API client
-  i18n.ts          English and Danish text
+  App.tsx          layout, navigation and settings
+  components/      feature and shared React components
+    Bill.tsx
+    Connect.tsx
+    Explainer.tsx
+    Planner.tsx
+    Prices.tsx
+    Privacy.tsx
+    Usage.tsx
+  lib/             domain models, calculations and API clients
+    eloverblik.ts
+    i18n.ts
+    model.ts
+    pricing.ts
+    usage.ts
+  style.css        global styles
+  main.tsx         React entry point
 server/
   feeds.ts         fetches public Energinet data
   lambda.ts        scheduled job that publishes /api/*.json
